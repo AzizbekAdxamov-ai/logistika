@@ -1,0 +1,101 @@
+{
+  "desktop: overlay appears on sidebar click": {
+    "pass": true
+  },
+  "desktop: mute button in full mode": {
+    "pass": true,
+    "muteN": 1
+  },
+  "desktop: no horizontal scroll": {
+    "pass": true,
+    "scroll": 0
+  },
+  "desktop: overlay closed after ready": {
+    "pass": true
+  },
+  "desktop: academy page rendered": {
+    "pass": true
+  },
+  "desktop: AudioContext created on click and closed": {
+    "pass": true,
+    "made": 1,
+    "closed": 1
+  },
+  "desktop: gm.intro.seen set": {
+    "pass": true
+  },
+  "inside academy nav: no intro": {
+    "pass": true
+  },
+  "second entry: short intro, gone by 2.25 s, no sound, no mute button": {
+    "pass": true,
+    "shown": true,
+    "gone": true,
+    "ac2": {
+      "made": 1,
+      "closed": 1
+    },
+    "mute2": 0
+  },
+  "refresh on academy: no intro": {
+    "pass": true
+  },
+  "desktop: no console/CSP errors": {
+    "pass": true,
+    "errors": []
+  },
+  "slow data: waits with loading bar": {
+    "pass": true
+  },
+  "slow data: closes by 6 s hard cap": {
+    "pass": true
+  },
+  "Escape skips and closes audio": {
+    "pass": true,
+    "made": 1,
+    "closed": 1
+  },
+  "click skips and closes audio": {
+    "pass": true,
+    "made": 1,
+    "closed": 1
+  },
+  "375px: no horizontal scroll, tag fits, mute in view": {
+    "pass": true,
+    "scroll": 0,
+    "truckW": 139,
+    "tag": {
+      "l": 0,
+      "r": 375
+    },
+    "vw": 375,
+    "mute": {
+      "r": 363,
+      "b": 48
+    },
+    "vh": 812
+  },
+  "768px: no horizontal scroll, tag fits, mute in view": {
+    "pass": true,
+    "scroll": 0,
+    "truckW": 202,
+    "tag": {
+      "l": 0,
+      "r": 768
+    },
+    "vw": 768,
+    "mute": {
+      "r": 756,
+      "b": 48
+    },
+    "vh": 1024
+  },
+  "reduced motion: shown, closes < 1 s, no audio": {
+    "pass": true,
+    "shown": true,
+    "ac": {
+      "made": 0,
+      "closed": 0
+    }
+  }
+}
