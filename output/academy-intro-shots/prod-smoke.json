@@ -1,0 +1,40 @@
+{
+  "base": "https://dispatchsim-frontend.vercel.app",
+  "at": "2026-11-27T15:16:05.644Z",
+  "http": {
+    "/": {
+      "status": 200,
+      "csp": true
+    },
+    "/academy": {
+      "status": 200,
+      "csp": true
+    },
+    "/login": {
+      "status": 200,
+      "csp": true
+    }
+  },
+  "pages": {
+    "/": {
+      "status": 200,
+      "finalPath": "/login",
+      "title": "GrossMasters",
+      "text": "Sign in Enter your details to access your account EMAIL PASSWORD Remember me Forgot password? Sign in or Don't have an account? Sign up",
+      "errors": [],
+      "failed": [],
+      "introInBundle": true,
+      "introOverlayOnDirectLoad": false
+    },
+    "/academy": {
+      "status": 200,
+      "finalPath": "/login",
+      "title": "GrossMasters",
+      "text": "Sign in Enter your details to access your account EMAIL PASSWORD Remember me Forgot password? Sign in or Don't have an account? Sign up",
+      "errors": [],
+      "failed": [],
+      "introInBundle": true,
+      "introOverlayOnDirectLoad": false
+    }
+  }
+}
