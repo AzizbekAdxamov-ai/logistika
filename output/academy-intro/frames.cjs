@@ -8,12 +8,11 @@ const main = async () => {
   const { srv, base } = await serve()
   const browser = await chromium.launch({ executablePath: EDGE, headless: true })
   const shots = [
-    ['desktop-1-draw', 1440, 900, 900, {}],
-    ['desktop-2-ignite', 1440, 900, 1560, {}],
-    ['desktop-3-truck', 1440, 900, 2250, {}],
-    ['desktop-4-end', 1440, 900, 3250, {}],
-    ['phone-375-truck', 375, 812, 1900, { hasTouch: true }], ['phone-375-truck-b', 375, 812, 2100, { hasTouch: true }],
-    ['tablet-768-truck', 768, 1024, 2000, { hasTouch: true }],
+    ['desktop-1-draw', 1440, 900, 800, {}],
+    ['desktop-2-ignite', 1440, 900, 1500, {}],
+    ['desktop-3-truck', 1440, 900, 2200, {}],
+    ['desktop-4-end', 1440, 900, 3000, {}],
+    ['phone-375', 375, 812, 1900, { hasTouch: true }],
   ]
   for (const [name, w, h, target, extra] of shots) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...extra })

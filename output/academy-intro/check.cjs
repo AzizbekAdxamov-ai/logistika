@@ -7,7 +7,7 @@ const http = require('http'), fs = require('fs'), path = require('path')
 const { chromium } = require(T + 'playwright-core')
 const fx = require(ROOT + 'responsive-fixtures.cjs')
 const DIST = path.resolve(process.env.DIST)
-const OUT = path.resolve(__dirname, 'shots')
+const OUT = path.resolve(__dirname, '../academy-intro-shots')
 fs.mkdirSync(OUT, { recursive: true })
 const vercel = JSON.parse(fs.readFileSync(path.join(DIST, '..', 'vercel.json'), 'utf8'))
 const API_ORIGINS = ['http://localhost:4000', 'https://dispatchsim-backend.vercel.app']
@@ -135,14 +135,33 @@ const ok = (k, v, extra) => { results[k] = { pass: !!v, ...(extra || {}) }; cons
       // Back to workspace and in again → short mode, no sound.
       await pg.locator('a[href="/"]:visible').first().click()
       await pg.waitForTimeout(600); await pg.waitForTimeout(300)
+      await pg.evaluate(() => {
+        window.__short = {}
+        document.addEventListener('pointerdown', () => {
+          const t0 = performance.now(), r = window.__short
+          const tick = (now) => {
+            const live = [...document.querySelectorAll('[aria-live]')].find((e) => /Academy ochilmoqda/.test(e.textContent))
+            if (live && r.firstFrame == null) r.firstFrame = Math.round(now - t0)
+            if (live && r.out == null && /gm-intro-out/.test(live.parentElement.className)) r.out = Math.round(now - t0)
+            if (!live && r.firstFrame != null) { r.gone = Math.round(now - t0); return }
+            if (now - t0 < 5000) requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        }, { capture: true, once: true })
+      })
       await clickAcademy(pg)
+      const s0 = Date.now()
       await pg.waitForTimeout(50)
       const o2 = await overlay(pg)
       const mute2 = await pg.locator('button[aria-label*="Ovoz"]').count()
-      await pg.waitForTimeout(2200); await pg.waitForTimeout(150)
-      const gone = !(await overlay(pg))
+      await pg.waitForTimeout(450)
+      await pg.screenshot({ path: path.join(OUT, 'short-mode.png') })
+      let shortMs = 0
+      while (Date.now() - s0 < 4000) { if (!(await overlay(pg))) { shortMs = Date.now() - s0; break } await pg.waitForTimeout(40) }
       const ac2 = await pg.evaluate(() => window.__ac)
-      ok('second entry: short intro, gone by 2.25 s, no sound, no mute button', !!o2 && gone && ac2.made === 1 && mute2 === 0, { shown: !!o2, gone, ac2, mute2 })
+      const sh = await pg.evaluate(() => window.__short)
+      const playMs = sh.out - sh.firstFrame
+      ok('second entry: short intro ~1.2 s from first frame to fade-out, no sound, no mute button', !!o2 && playMs > 900 && playMs < 1700 && ac2.made === 1 && mute2 === 0, { shown: !!o2, firstFrameMs: sh.firstFrame, fadeOutStartMs: sh.out, goneMs: sh.gone, playMs, wallClockMs: shortMs, ac2, mute2 })
 
       // Refresh on /academy → no intro.
       await pg.evaluate(() => sessionStorage.removeItem('gm.intro.seen'))
@@ -159,12 +178,15 @@ const ok = (k, v, extra) => { results[k] = { pass: !!v, ...(extra || {}) }; cons
       const { pg } = await openPage(ctx, base, '/', { academyDelay: Infinity })
       await pg.waitForTimeout(100)
       await clickAcademy(pg)
-      await pg.waitForTimeout(4200); await pg.waitForTimeout(200)
+      const w0 = Date.now()
+      await pg.waitForTimeout(4200)
       const o = await overlay(pg)
+      const bar = await pg.evaluate(() => { const b = document.querySelector('.gm-intro-bar'); return b ? +getComputedStyle(b).opacity : null })
       await pg.screenshot({ path: path.join(OUT, 'desktop-5-wait.png') })
-      ok('slow data: waits with loading bar', !!o && /wait/.test(o.cls))
-      await pg.waitForTimeout(2600); await pg.waitForTimeout(200)
-      ok('slow data: closes by 6 s hard cap', !(await overlay(pg)))
+      ok('slow data: waits on lit frame with loading bar', !!o && /wait/.test(o.cls) && bar > 0.5, { barOpacity: bar })
+      let capMs = 0
+      while (Date.now() - w0 < 9000) { if (!(await overlay(pg))) { capMs = Date.now() - w0; break } await pg.waitForTimeout(50) }
+      ok('slow data: closes by 6 s hard cap', capMs > 0 && capMs <= 7000, { closedAfterMs: capMs })
       await ctx.close()
     }
 

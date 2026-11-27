@@ -27,10 +27,14 @@
   "inside academy nav: no intro": {
     "pass": true
   },
-  "second entry: short intro, gone by 2.25 s, no sound, no mute button": {
+  "second entry: short intro ~1.2 s from first frame to fade-out, no sound, no mute button": {
     "pass": true,
     "shown": true,
-    "gone": true,
+    "firstFrameMs": 20,
+    "fadeOutStartMs": 1386,
+    "goneMs": 1969,
+    "playMs": 1366,
+    "wallClockMs": 2185,
     "ac2": {
       "made": 1,
       "closed": 1
@@ -44,11 +48,13 @@
     "pass": true,
     "errors": []
   },
-  "slow data: waits with loading bar": {
-    "pass": true
+  "slow data: waits on lit frame with loading bar": {
+    "pass": true,
+    "barOpacity": 1
   },
   "slow data: closes by 6 s hard cap": {
-    "pass": true
+    "pass": true,
+    "closedAfterMs": 6803
   },
   "Escape skips and closes audio": {
     "pass": true,
