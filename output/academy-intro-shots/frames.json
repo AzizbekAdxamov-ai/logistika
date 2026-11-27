@@ -1,0 +1,183 @@
+{
+  "frames": {
+    "desktop-1-draw": {
+      "vw": 1440,
+      "truckOpacity": 0,
+      "truckBody": {
+        "l": -231,
+        "t": 533,
+        "r": -45,
+        "b": 576
+      },
+      "truckFullyInView": false,
+      "tag": {
+        "l": 514,
+        "t": 522,
+        "r": 926,
+        "b": 549,
+        "w": 413,
+        "h": 27
+      },
+      "tagClip": "inset(0px 100% 0px 0px)",
+      "truckTagOverlapPx": 16,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on",
+      "target": 800
+    },
+    "desktop-2-ignite": {
+      "vw": 1440,
+      "truckOpacity": 1,
+      "truckBody": {
+        "l": -252,
+        "t": 537,
+        "r": -62,
+        "b": 580
+      },
+      "truckFullyInView": false,
+      "tag": {
+        "l": 509,
+        "t": 525,
+        "r": 931,
+        "b": 553,
+        "w": 422,
+        "h": 28
+      },
+      "tagClip": "inset(0px 100% 0px 0px)",
+      "truckTagOverlapPx": 16,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on",
+      "target": 1500
+    },
+    "desktop-3-truck": {
+      "vw": 1440,
+      "truckOpacity": 1,
+      "truckBody": {
+        "l": 622,
+        "t": 542,
+        "r": 818,
+        "b": 585
+      },
+      "truckFullyInView": true,
+      "tag": {
+        "l": 502,
+        "t": 530,
+        "r": 938,
+        "b": 559,
+        "w": 436,
+        "h": 29
+      },
+      "tagClip": "inset(0px 28.2841% 0px 0px)",
+      "truckTagOverlapPx": 17,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on",
+      "target": 2200
+    },
+    "desktop-4-end": {
+      "vw": 1440,
+      "truckOpacity": 0,
+      "truckBody": {
+        "l": 1536,
+        "t": 544,
+        "r": 1734,
+        "b": 588
+      },
+      "truckFullyInView": false,
+      "tag": {
+        "l": 500,
+        "t": 532,
+        "r": 940,
+        "b": 561,
+        "w": 440,
+        "h": 29
+      },
+      "tagClip": "inset(0px 0% 0px 0px)",
+      "truckTagOverlapPx": 17,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on",
+      "target": 3000
+    },
+    "phone-375-truck": {
+      "vw": 375,
+      "truckOpacity": 1,
+      "truckBody": {
+        "l": 120,
+        "t": 463,
+        "r": 255,
+        "b": 493
+      },
+      "truckFullyInView": true,
+      "tag": {
+        "l": 54,
+        "t": 436,
+        "r": 321,
+        "b": 453,
+        "w": 266,
+        "h": 17
+      },
+      "tagClip": "inset(0px 25.6861% 0px 0px)",
+      "truckTagOverlapPx": 0,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on",
+      "target": 2200
+    },
+    "phone-375-end": {
+      "vw": 375,
+      "truckOpacity": 0,
+      "truckBody": {
+        "l": 433,
+        "t": 464,
+        "r": 568,
+        "b": 495
+      },
+      "truckFullyInView": false,
+      "tag": {
+        "l": 53,
+        "t": 437,
+        "r": 322,
+        "b": 454,
+        "w": 269,
+        "h": 18
+      },
+      "tagClip": "inset(0px 0% 0px 0px)",
+      "truckTagOverlapPx": 0,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on",
+      "target": 3000
+    },
+    "reduced-motion": {
+      "vw": 1440,
+      "truckOpacity": 0,
+      "truckBody": {
+        "l": 3,
+        "t": 533,
+        "r": 188,
+        "b": 573
+      },
+      "truckFullyInView": true,
+      "tag": {
+        "l": 0,
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "w": 0,
+        "h": 0
+      },
+      "tagClip": "",
+      "truckTagOverlapPx": 0,
+      "scroll": 0,
+      "rootClass": "gm-intro gm-intro-on gm-intro-rm"
+    }
+  },
+  "md5": {
+    "desktop-1-draw.png": "b7e06d870c4aba4d046cd7ec9c79c42d",
+    "desktop-2-ignite.png": "07a104b61c82c3c9868eefdc74dd3f89",
+    "desktop-3-truck.png": "9700b40f957d30a8d89cb901c1c679bc",
+    "desktop-4-end.png": "dd68fc7303614a0085d49640dec68b35",
+    "desktop-5-wait.png": "910d5ffc195ff58dea0b620d0b577e7a",
+    "phone-375-end.png": "1e86df4052bdbbe0a222ec9b5a3912db",
+    "phone-375-truck.png": "9ad415af1238a0ce6a80e70e9273d40f",
+    "reduced-motion.png": "4cf05d4298e3a9b47954791a267e5684",
+    "short-mode.png": "1fa5e8b298043a77aa3d526637df8665"
+  },
+  "duplicates": []
+}

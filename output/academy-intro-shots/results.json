@@ -30,11 +30,11 @@
   "second entry: short intro ~1.2 s from first frame to fade-out, no sound, no mute button": {
     "pass": true,
     "shown": true,
-    "firstFrameMs": 20,
-    "fadeOutStartMs": 1386,
-    "goneMs": 1969,
-    "playMs": 1366,
-    "wallClockMs": 2185,
+    "firstFrameMs": 57,
+    "fadeOutStartMs": 1340,
+    "goneMs": 1907,
+    "playMs": 1283,
+    "wallClockMs": 1898,
     "ac2": {
       "made": 1,
       "closed": 1
@@ -54,7 +54,7 @@
   },
   "slow data: closes by 6 s hard cap": {
     "pass": true,
-    "closedAfterMs": 6803
+    "closedAfterMs": 6626
   },
   "Escape skips and closes audio": {
     "pass": true,
@@ -66,10 +66,20 @@
     "made": 1,
     "closed": 1
   },
+  "leaving academy during intro: overlay gone at once, audio closed": {
+    "pass": true,
+    "before": true,
+    "goneMs": 53,
+    "ac": {
+      "made": 1,
+      "closed": 1
+    },
+    "pathNow": "/"
+  },
   "375px: no horizontal scroll, tag fits, mute in view": {
     "pass": true,
     "scroll": 0,
-    "truckW": 139,
+    "truckW": 137,
     "tag": {
       "l": 0,
       "r": 375
@@ -84,7 +94,7 @@
   "768px: no horizontal scroll, tag fits, mute in view": {
     "pass": true,
     "scroll": 0,
-    "truckW": 202,
+    "truckW": 201,
     "tag": {
       "l": 0,
       "r": 768

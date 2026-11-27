@@ -113,7 +113,7 @@ const ok = (k, v, extra) => { results[k] = { pass: !!v, ...(extra || {}) }; cons
       const frames = [['1-draw', 900], ['2-ignite', 1550], ['3-truck', 2250], ['4-end', 3200]]
       for (const [name, t] of frames) {
         await pg.waitForTimeout(Math.max(0, t - (Date.now() - t0)))
-        await pg.screenshot({ path: path.join(OUT, `desktop-${name}.png`) })
+        // frame shots come from frames.cjs (manual clock); this run only checks behaviour
         if (name === '1-draw') muteN = await pg.locator('button[aria-label*="Ovoz"]').count()
       }
       ok('desktop: mute button in full mode', muteN === 1, { muteN })
@@ -204,6 +204,24 @@ const ok = (k, v, extra) => { results[k] = { pass: !!v, ...(extra || {}) }; cons
       await ctx.close()
     }
 
+    // 3c. Leaving academy while the intro shows (browser back) drops it at once and closes audio.
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+      const { pg } = await openPage(ctx, base, '/', { academyDelay: 60000 })
+      await clickAcademy(pg)
+      await pg.waitForTimeout(700)
+      const before = !!(await overlay(pg))
+      const b0 = Date.now()
+      await pg.goBack()
+      let goneMs = 0
+      while (Date.now() - b0 < 3000) { if (!(await overlay(pg))) { goneMs = Date.now() - b0; break } await pg.waitForTimeout(20) }
+      await pg.waitForTimeout(300)
+      const ac = await pg.evaluate(() => window.__ac)
+      const pathNow = await pg.evaluate(() => location.pathname)
+      ok('leaving academy during intro: overlay gone at once, audio closed', before && goneMs > 0 && goneMs < 700 && ac.closed === ac.made && !pathNow.startsWith('/academy'), { before, goneMs, ac, pathNow })
+      await ctx.close()
+    }
+
     // 4. Phone 375 + tablet 768: one frame each, sizes, no horizontal scroll.
     for (const w of [375, 768]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 812 : 1024 }, deviceScaleFactor: 1, hasTouch: true })
@@ -218,7 +236,7 @@ const ok = (k, v, extra) => { results[k] = { pass: !!v, ...(extra || {}) }; cons
         const mute = document.querySelector('button[aria-label*="Ovoz"]')?.getBoundingClientRect()
         return { scroll: document.documentElement.scrollWidth - innerWidth, truckW: tk && Math.round(tk.width), tag: tag && { l: Math.round(tag.left), r: Math.round(tag.right) }, vw: innerWidth, mute: mute && { r: Math.round(mute.right), b: Math.round(mute.bottom) }, vh: innerHeight }
       })
-      await pg.screenshot({ path: path.join(OUT, `phone-${w}.png`) })
+      // phone frame shots come from frames.cjs
       ok(`${w}px: no horizontal scroll, tag fits, mute in view`, m.scroll <= 0 && m.tag && m.tag.l >= 0 && m.tag.r <= m.vw && m.mute && m.mute.r <= m.vw && m.mute.b <= m.vh, m)
       await ctx.close()
     }
@@ -231,7 +249,7 @@ const ok = (k, v, extra) => { results[k] = { pass: !!v, ...(extra || {}) }; cons
       await clickAcademy(pg)
       await pg.waitForTimeout(60)
       const o = await overlay(pg)
-      await pg.screenshot({ path: path.join(OUT, 'reduced-motion.png') })
+      // reduced-motion shot comes from frames.cjs
       await pg.waitForTimeout(700); await pg.waitForTimeout(200)
       const ac = await pg.evaluate(() => window.__ac)
       ok('reduced motion: shown, closes < 1 s, no audio', !!o && !(await overlay(pg)) && ac.made === 0, { shown: !!o, ac })

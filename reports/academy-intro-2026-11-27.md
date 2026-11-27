@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Frontend repo | `AzizbekAdxamov-ai/dispatchsim-frontend` |
-| Branch / commit | `feature/academy-intro` / `9f7c435` (`origin/main` `bdebff7` dan) |
-| Preview (READY) | `https://dispatchsim-frontend-git-feature-academy-intro-azizbek16.vercel.app` — `dpl_GasQEBKL1QYQBbjFoXMaNB6yRAh2` (Vercel SSO bilan ochiladi) |
+| Branch / commit | `feature/academy-intro` / `3f9c018` (`9f7c435` intro + `3f9c018` lint tuzatishi; `origin/main` `bdebff7` dan) |
+| Preview (READY) | `https://dispatchsim-frontend-git-feature-academy-intro-azizbek16.vercel.app` — `dpl_B2nkbjV7P3uwR8sGEwjfeeU6TiCS` (commit `3f9c018`; oldingi `dpl_GasQEBKL1QYQBbjFoXMaNB6yRAh2` = `9f7c435`), Vercel SSO bilan ochiladi |
 | Rollback nishoni (joriy production) | `dpl_DcM3Rh9o38y69LoTdi2PQgyXN13N` (main `bdebff7`, 2026-11-26) |
 | Manba demo | `output/academy-transition-demo/v4-cinematic.html` |
 
@@ -21,7 +21,7 @@ Demo React'ga ko'chirildi. Ko'rinish, vaqtlar, SVG path va WebAudio tovushi o'zg
 
 **Rejimlar.**
 - **To'liq**: ≈3.3 s, tovush bilan. Sessiyadagi birinchi kirishda chiqadi (`sessionStorage gm.intro.seen`).
-- **Qisqa**: tovushsiz, 1.37 s animatsiya + 0.55 s fade (demodagi `t*2.2+600` xaritasi).
+- **Qisqa**: tovushsiz, ≈1.3 s animatsiya + 0.55 s fade (demodagi `t*2.2+600` xaritasi).
 - **Reduced-motion**: faqat 0.15 s fade va yonib turgan belgi. Truck, chizilish va tovush yo'q.
 
 **Yuklanish bilan bog'lanishi.**
@@ -63,17 +63,17 @@ Demo React'ga ko'chirildi. Ko'rinish, vaqtlar, SVG path va WebAudio tovushi o'zg
 - **Tegilmagan:** ProtectedRoute, role isolation, SidebarContext, Sidebar, focus trap.
 
 ## Sinovlar
-Frontend `feature/academy-intro` (`9f7c435`) ichida, 2026-11-27 da qayta ishga tushirildi.
+Frontend `feature/academy-intro` `3f9c018` ustida, 2026-11-27 da qayta ishga tushirildi.
 
 | Buyruq | Natija | Sonlar |
 |---|---|---|
-| `npm test` | ✅ o'tdi (exit 0) | 305 test: **305 pass, 0 fail**, 0 skipped, 0 cancelled |
-| `npm run lint` | ✅ o'tdi (exit 0) | **0 error, 15 warning**. Yangi koddan bittasi: `react(set-state-in-effect)`, `AcademyIntro.jsx:147`. Qolgan 14 tasi eski fayllarda |
-| `npm run build` | ✅ o'tdi (exit 0) | `✓ built in 4.99s`; faqat avvaldan bor chunk hajmi haqidagi ogohlantirish |
+| `npm test` | ✅ o'tdi (exit 0) | 305 test: **305 pass, 0 fail** |
+| `npm run lint` | ✅ o'tdi (exit 0) | **0 error, 14 warning**, ulardan `AcademyIntro*` fayllarida **0 ta**. Avval `AcademyIntro.jsx:147` da bo'lgan `react(set-state-in-effect)` tuzatildi (`3f9c018`): Academy'dan chiqilganda sessiya endi render paytida tushiriladi, effekt faqat tovushni yopadi. Qolgan 14 ta ogohlantirish eski fayllarda |
+| `npm run build` | ✅ o'tdi (exit 0) | `✓ built in 2.27s` |
 
-Yangi unit testlar (`test/academyIntro.test.js`): `shouldPlayIntro`, `shouldDropIntro`, `pickMode`, storage kalitlari va konstantalar, storage xatosi, signal bus, manba matnidagi talablar.
+Lint tuzatishini reviewer alohida tekshirib, "QABUL QILINDI" dedi.
 
-### Brauzer tekshiruvi — 18/18 PASS
+### Brauzer tekshiruvi — 19/19 PASS
 Edge headless, vercel.json CSP yoqilgan, API stub: `output/academy-intro/check.cjs`, natijalar `output/academy-intro-shots/results.json` da.
 
 | Tekshiruv | Natija |
@@ -85,44 +85,58 @@ Edge headless, vercel.json CSP yoqilgan, API stub: `output/academy-intro/check.c
 | AudioContext bosishda 1 marta yaratiladi va yopiladi | PASS (made 1 / closed 1) |
 | `gm.intro.seen` yoziladi | PASS |
 | Academy ichida o'tishda intro yo'q | PASS |
-| **Qisqa rejim (ikkinchi kirish)** | PASS, tafsiloti quyida |
+| **Qisqa rejim (ikkinchi kirish)** | PASS: 1.28 s animatsiya, overlay 1.91 s da yo'qoladi, tovush va mute yo'q |
 | Academy'da sahifa yangilanganda intro yo'q | PASS |
 | Konsol va CSP xatolari yo'q | PASS (0) |
-| **Sekin yuklanish: oxirgi kadrda kutadi, yuklanish chizig'i chiqadi** | PASS, tafsiloti quyida |
-| **Sekin yuklanish: 6 s chegarada yopiladi** | PASS, tafsiloti quyida |
+| **Sekin yuklanish: oxirgi kadrda kutadi, yuklanish chizig'i chiqadi** | PASS (4.2 s da ham ochiq, `gm-intro-wait`, chiziq opacity 1) |
+| **Sekin yuklanish: 6 s chegara** | PASS (6.0 s + 0.55 s fade; test o'lchovi 6.6 s, polling bilan) |
 | Esc bosilsa o'tkazib yuboriladi, tovush yopiladi | PASS |
 | Ekran bosilsa o'tkazib yuboriladi, tovush yopiladi | PASS |
-| 375 px: scroll yo'q, yozuv va mute ekranga sig'adi | PASS (scroll 0, truck CSS 130 px) |
-| 768 px: scroll yo'q, yozuv va mute ekranga sig'adi | PASS (scroll 0, truck CSS 190 px) |
+| **Intro paytida orqaga tugmasi** (yangi) | PASS: overlay 53 ms da yo'qoladi, AudioContext yopiladi |
+| 375 px: scroll yo'q, yozuv va mute ekranga sig'adi | PASS |
+| 768 px: scroll yo'q, yozuv va mute ekranga sig'adi | PASS |
 | Reduced-motion: faqat fade, 1 s ichida yopiladi, tovush yo'q | PASS (AudioContext 0) |
 
 **Qisqa rejim (ikkinchi kirish).** Bitta sessiyada Academy → Ish joyi → Academy:
 - intro chiqadi;
-- mute tugmasi yo'q, yangi AudioContext yaratilmaydi (jami 1 ta, u ham birinchi kirishdan qolgan va yopilgan);
-- birinchi kadrdan yopilish boshlangungacha **1.37 s** (sahifa ichida rAF bilan o'lchandi), 0.55 s fade bilan overlay **1.97 s** da yo'qoladi;
-- kadr: `short-mode.png` (yozuv ochilgan, truck o'tib ketyapti).
+- mute tugmasi yo'q, yangi AudioContext yaratilmaydi;
+- birinchi kadrdan yopilish boshlangungacha 1.28 s (sahifa ichida rAF bilan o'lchandi), 0.55 s fade bilan overlay 1.91 s da yo'qoladi.
 
 Vazifada "≈1 s" deyilgan edi; bu demodagi qisqa rejim (`t*2.2+600`) vaqti, o'zgartirilmadi.
 
 **Sekin yuklanish.** `/academy/me` hech qachon javob bermaydigan qilib sinaldi:
-- 4.2 s da overlay hali ham ochiq, `gm-intro-wait` klassi qo'yilgan, belgi yonib turibdi, yuklanish chizig'i ko'rinadi (opacity 1);
-- kadr: `desktop-5-wait.png`;
-- intro 6 s chegarada yopiladi: mount'dan 6.0 s + 0.55 s fade. Test o'lchovi 6.8 s chiqdi, bunga polling va headless kechikishi ham kiradi.
+- belgi oxirgi kadrda yonib turadi, pastda yuklanish chizig'i chiqadi;
+- intro 6 s chegarada yopiladi.
 
 ### Skrinshotlar — `output/academy-intro-shots/`
-Kadrlar `output/academy-intro/frames.cjs` bilan olindi. Har kadr yangi tabda olinadi: intro birinchi kadrdan kerakli vaqtgacha o'ynaydi, keyin rAF to'xtatilib surat olinadi.
+**Avvalgi xato.** Oldingi topshiriqda `desktop-3-truck.png` va `desktop-4-end.png` bir xil edi (md5 `76e49de9…`) va ularda Academy sahifasi ko'rinardi. Sababi: `check.cjs` ham shu nomdagi fayllarni real vaqtda yozardi va u `frames.cjs` dan keyin ishga tushgani uchun aniq kadrlarni ustidan yozib yuborgan. Real vaqtda headless kechikishi sabab overlay surat olinguncha yopilib ulgurardi. Endi `check.cjs` kadr fayllarini yozmaydi, faqat `short-mode.png`, `desktop-5-wait.png` va `results.json` ni yozadi.
 
-| Fayl | Nima |
-|---|---|
-| `desktop-1-draw.png` | 0.8 s: GM konturi chizilmoqda, uchqun bilan |
-| `desktop-2-ignite.png` | 1.5 s: belgi yonadi, zarba halqasi, nuqtalar to'lqini, flare |
-| `desktop-3-truck.png` | 2.2 s: truck o'tib, yozuvni ochib bormoqda |
-| `desktop-4-end.png` | 3.0 s: yakuniy kadr, yozuv to'liq |
-| `phone-375.png` | 375×812, 1.9 s: truck va yozuv ekranga sig'adi |
-| `reduced-motion.png` | reduced-motion: statik yonib turgan belgi, fade |
-| `short-mode.png` | qisqa rejim, ~0.5 s |
-| `desktop-5-wait.png` | sekin yuklanish: oxirgi kadr + yuklanish chizig'i |
-| `phone-768.png` | 768 px, qo'shimcha kadr |
+**Kadrlar qanday olinadi** (`output/academy-intro/frames.cjs`):
+- Academy havolasi bosilganda sahifaning `performance.now()` va `requestAnimationFrame` funksiyalari skript boshqaradigan soatga o'tadi. Vaqt faqat `__step(ms)` chaqirilganda 16 ms qadam bilan oldinga suriladi, shuning uchun headless kechikishi kadrni o'tkazib yubora olmaydi.
+- Har bir kadr yangi tabda olinadi.
+- Academy ma'lumoti javob bermaydi, shuning uchun overlay surat ostida yopilib qolmaydi.
+- Natijalar `output/academy-intro-shots/frames.json` da: geometriya va md5.
+
+| Fayl | Nima | md5 |
+|---|---|---|
+| `desktop-1-draw.png` | 0.8 s: GM konturi chizilmoqda, uchqun bilan | `b7e06d870c4aba4d046cd7ec9c79c42d` |
+| `desktop-2-ignite.png` | 1.5 s: belgi yonadi, zarba halqasi, nuqtalar to'lqini, flare | `07a104b61c82c3c9868eefdc74dd3f89` |
+| `desktop-3-truck.png` | 2.2 s: truck yozuvni ochib o'tmoqda (yozuv 72% ochilgan) | `9700b40f957d30a8d89cb901c1c679bc` |
+| `desktop-4-end.png` | 3.0 s: yakuniy kadr, yozuv to'liq (clip 0%), truck ekrandan chiqqan | `dd68fc7303614a0085d49640dec68b35` |
+| `phone-375-truck.png` | 375×812, 2.2 s: truck to'liq ekranda, yozuv bilan to'qnashmaydi | `9ad415af1238a0ce6a80e70e9273d40f` |
+| `phone-375-end.png` | 375×812, 3.0 s: yozuv to'liq, ekranga sig'adi | `1e86df4052bdbbe0a222ec9b5a3912db` |
+| `reduced-motion.png` | reduced-motion: statik yonib turgan belgi, fade | `4cf05d4298e3a9b47954791a267e5684` |
+| `short-mode.png` | qisqa rejim (ikkinchi kirish), ~0.5 s (real vaqt, check.cjs) | `1fa5e8b298043a77aa3d526637df8665` |
+| `desktop-5-wait.png` | sekin yuklanish: oxirgi kadr + yuklanish chizig'i (real vaqt, check.cjs) | `910d5ffc195ff58dea0b620d0b577e7a` |
+
+**md5 tekshiruvi:** 9 ta PNG'ning hammasi har xil (`frames.json` da `"duplicates": []`). Grain shovqini har ishga tushirishda tasodifiy, shuning uchun md5 har safar o'zgaradi. Kadrlar orasidagi farq esa geometriyada ham ko'rinadi: `tagClip` 100% → 28% → 0%, truck esa ekrandan tashqarida → ekranda → ekrandan chiqqan.
+
+**375 px truck kadri (2.2 s):**
+- truck korpusi x = 120…255 px, ekran kengligi 375, ya'ni kesilmagan (`truckFullyInView: true`);
+- yozuv pastki chegarasi y = 453, truck yuqori chegarasi y = 463, oradagi masofa 10 px, to'qnashuv **0 px**;
+- gorizontal scroll 0.
+
+**Desktopda** truck yozuvning pastki qismini 17 px qoplab o'tadi: yozuv truck o'tgan joyda ochiladi. Bu tasdiqlangan v4 demodagi ko'rinish (190 px truck, demodagi `top` formulasi), o'zgartirilmadi.
 
 ### Ko'rib chiqish
 Reviewer 1-raundda 3 ta majburiy tuzatish berdi:
@@ -130,7 +144,7 @@ Reviewer 1-raundda 3 ta majburiy tuzatish berdi:
 2. Academy'dan chiqilganda overlay darrov yopilishi;
 3. matnni copy fayliga ko'chirish.
 
-Hammasi tuzatildi, 2-raund natijasi "QABUL QILINDI". Brauzer tekshiruvida topilgan reduced-motion'dagi oq nuqta ham tuzatildi.
+Hammasi tuzatildi, 2-raund natijasi "QABUL QILINDI". Lint tuzatishi (`3f9c018`) ham alohida tekshirilib "QABUL QILINDI" bo'ldi. Brauzer tekshiruvida topilgan reduced-motion'dagi oq nuqta ham tuzatildi.
 
 ## Demodan farqlar
 - Ranglar `--intro-*` tokenlariga ko'chirildi (repo qoidasi: komponentda rang literali bo'lmasligi kerak), qiymatlari demodagidek.
