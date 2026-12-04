@@ -1,0 +1,57 @@
+{
+  "home-dark": {
+    "firstLesson": "1",
+    "hasKirish": false,
+    "errors": []
+  },
+  "home-light": {
+    "firstLesson": "1",
+    "hasKirish": false,
+    "errors": []
+  },
+  "lesson-0": {
+    "glossaryTerms": 12,
+    "errors": []
+  },
+  "glossaryNav": {
+    "url": "/academy/glossary#term-shipper",
+    "puts": []
+  },
+  "lesson-1": {
+    "glossaryTerms": 34,
+    "errors": []
+  },
+  "lesson-2": {
+    "glossaryTerms": 25,
+    "errors": []
+  },
+  "lesson2_375_overflow": 0,
+  "glossary-1440-dark": {
+    "cards": 131,
+    "overflow": 0,
+    "errors": [],
+    "searchUz": 3,
+    "searchEn": 2
+  },
+  "glossary-1440-light": {
+    "cards": 131,
+    "overflow": 0,
+    "errors": []
+  },
+  "glossary-375-dark": {
+    "cards": 131,
+    "overflow": 0,
+    "errors": [],
+    "anchorTop": 344
+  },
+  "glossary-375-light": {
+    "cards": 131,
+    "overflow": 0,
+    "errors": []
+  },
+  "glossary-768-dark": {
+    "cards": 131,
+    "overflow": 0,
+    "errors": []
+  }
+}
